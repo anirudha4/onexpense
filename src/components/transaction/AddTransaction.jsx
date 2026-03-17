@@ -54,6 +54,12 @@ const AddTransaction = () => {
         }
         try {
             await createTransaction(transactionValues);
+            pendo.track("transaction_created", {
+                transaction_type: form.type,
+                category_id: form.categoryId.id,
+                amount: String(form.amount),
+                has_description: form.description ? "true" : "false"
+            });
             setData(FORM_INITIAL_FIELDS);
         } catch (err) {
             console.log({ err });

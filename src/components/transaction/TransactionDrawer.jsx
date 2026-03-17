@@ -27,9 +27,14 @@ const TransactionDrawer = ({ transactionId }) => {
     const onClose = () => navigate(PATHS.DASHBOARD);
 
     const handleDelete = useCallback(() => {
+        pendo.track("transaction_deleted", {
+            transaction_type: transaction?.type,
+            category_id: transaction?.categoryId,
+            amount: String(transaction?.amount)
+        });
         deleteTransaction(transactionId)
         navigate(PATHS.DASHBOARD);
-    }, [transactionId]);
+    }, [transactionId, transaction]);
 
     if (!transaction) return null
     return (
