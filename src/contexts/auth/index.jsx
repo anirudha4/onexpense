@@ -33,8 +33,17 @@ const AuthProvider = ({ children }) => {
             dispatch(authCreators.authRequest());
             const response = await signInWithPopup(authentication, gProvider);
             dispatch(authCreators.authSuccess(response.user));
+            pendo.track("user_logged_in_google", {
+                auth_method: "google",
+                is_new_user: response._tokenResponse?.isNewUser ? "true" : "false"
+            });
             redirectTo(PATHS.APP);
         } catch (err) {
+            pendo.track("auth_failed", {
+                auth_method: "google",
+                error_code: err.code,
+                form_type: "login"
+            });
             dispatch(authCreators.authError(err.code));
         }
     }
@@ -44,8 +53,17 @@ const AuthProvider = ({ children }) => {
             dispatch(authCreators.authRequest());
             const response = await signInWithEmailAndPassword(authentication, email, password);
             dispatch(authCreators.authSuccess(response.user));
+            pendo.track("user_logged_in", {
+                auth_method: "email",
+                email_domain: email.split("@")[1] || "unknown"
+            });
             redirectTo(PATHS.APP);
         } catch (err) {
+            pendo.track("auth_failed", {
+                auth_method: "email",
+                error_code: err.code,
+                form_type: "login"
+            });
             dispatch(authCreators.authError(err.code));
         }
     }
@@ -54,13 +72,25 @@ const AuthProvider = ({ children }) => {
             dispatch(authCreators.authRequest());
             const response = await createUserWithEmailAndPassword(authentication, email, password);
             dispatch(authCreators.authSuccess(response.user));
+            pendo.track("user_registered", {
+                auth_method: "email",
+                email_domain: email.split("@")[1] || "unknown"
+            });
             redirectTo(PATHS.APP);
         } catch (err) {
+            pendo.track("auth_failed", {
+                auth_method: "email",
+                error_code: err.code,
+                form_type: "register"
+            });
             dispatch(authCreators.authError(err.code));
         }
     }
 
-    const logout = () => signOut(authentication);
+    const logout = () => {
+        pendo.track("user_logged_out");
+        return signOut(authentication);
+    };
 
     const values = {
         ...state,
