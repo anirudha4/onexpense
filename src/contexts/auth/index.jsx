@@ -60,7 +60,10 @@ const AuthProvider = ({ children }) => {
         }
     }
 
-    const logout = () => signOut(authentication);
+    const logout = () => {
+        pendo.clearSession();
+        return signOut(authentication);
+    };
 
     const values = {
         ...state,

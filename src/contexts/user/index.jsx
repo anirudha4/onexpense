@@ -30,6 +30,15 @@ const UserProvider = ({ children }) => {
                     id: response.id,
                     ...response.data()
                 }
+                pendo.identify({
+                    visitor: {
+                        id: payload.userId,
+                        email: payload.email,
+                        full_name: payload.name,
+                        photoURL: payload.photoURL,
+                        isVerified: payload.isVerified
+                    }
+                });
                 dispatch(userCreators.userSuccess(payload));
             }).catch(err => dispatch(userCreators.userError(err.code)));
         } else {
