@@ -8,6 +8,12 @@ import UserProvider from '@contexts/user/index.jsx'
 import CategoryProvider from '@contexts/category/index.jsx'
 import TransactionProvider from '@contexts/transaction/index.jsx'
 
+pendo.initialize({
+  visitor: {
+    id: ''
+  }
+});
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ThemeProvider>
